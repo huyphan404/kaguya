@@ -5,7 +5,7 @@
 # - Chế độ [roleplay] / [rp], không mention/ping ai, khoá hoàn toàn DM
 # - Nhân vật: Houraisan Kaguya (Bồng Lai Sơn Huy Dạ) - Công chúa Vĩnh Viễn Đình
 # - Han Seiki (ID 1502579398560317441) = CON NỢ trốn nợ hơn mười năm của Kaguya
-# ==============================================================================
+# =========================================================================_DEFAULT_MODELS=====
 import os
 import re
 import time
@@ -203,7 +203,7 @@ GEMINI_API_KEYS = [k.strip() for k in raw_keys.split(",") if k.strip()]
 GEMINI_CLIENTS = [genai.Client(api_key=k) for k in GEMINI_API_KEYS]
 
 _DEFAULT_MODELS = (
-    "gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash,"
+    "gemini-4-hydrogen,gemini-3.8-flash,gemini-3.6-flash,"
     "gemini-3.5-flash-lite,gemini-3.1-flash-lite,"
     "gemini-flash-latest,gemini-flash-lite-latest"
 )
