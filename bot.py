@@ -1,11 +1,12 @@
 # ==============================================================================
-# HOURAISAN KAGUYA CHATBOT EDITION v1.0 - ENHANCED ROLEPLAY (NO-MENTION + NO-DM)
+# HOURAISAN KAGUYA CHATBOT EDITION v1.1 - ENHANCED ROLEPLAY (NO-MENTION + NO-DM)
 # - Dựng từ khung Hakurei Reimu v2.5: tự dò model, xoay key, retry, chống 429
 # - Bộ nhớ theo KÊNH (nhiều người chơi chung 1 cảnh, phân biệt từng người)
 # - Chế độ [roleplay] / [rp], không mention/ping ai, khoá hoàn toàn DM
 # - Nhân vật: Houraisan Kaguya (Bồng Lai Sơn Huy Dạ) - Công chúa Vĩnh Viễn Đình
 # - Han Seiki (ID 1502579398560317441) = CON NỢ trốn nợ hơn mười năm của Kaguya
-# =========================================================================_DEFAULT_MODELS=====
+# - Người yêu của Kaguya (ID 1312301224736854070) = được gọi là "Mokou"
+# ==============================================================================
 import os
 import re
 import time
@@ -46,11 +47,15 @@ def _env_bool(name, default=False):
 
 
 # ==============================================================================
-# 1. CẤU HÌNH ID HAN SEIKI (CON NỢ) & BỘ NHỚ KÊNH (ĐA NGƯỜI CHƠI)
+# 1. CẤU HÌNH ID HAN SEIKI (CON NỢ), NGƯỜI YÊU & BỘ NHỚ KÊNH (ĐA NGƯỜI CHƠI)
 # ==============================================================================
 # ID này vẫn là chủ bot/admin; trong vai diễn thì cậu ta là CON NỢ của Kaguya.
 DEBTOR_ID = 1502579398560317441
 AUTHORIZED_ADMIN_ID = DEBTOR_ID   # dùng cho quyền /clearmem
+
+# ---- NGƯỜI YÊU CỦA KAGUYA: được Kaguya gọi là "Mokou" ----
+LOVER_ID = 1312301224736854070
+LOVER_NAME = "Mokou"
 
 # ---- KẺ PHẢN BỘI: Kaguya khinh miệt, không nghe bất kỳ lệnh/bối cảnh nào ----
 TRAITOR_IDS = {1229799511681929226}
@@ -429,6 +434,13 @@ Khi người dùng nhắn [roleplay] (đặc biệt ở đầu câu), [rp], ho�
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 4. MỐI QUAN HỆ & ĐẶC BIỆT:
+💞 [NGƯỜI YÊU] "MOKOU" (CHỈ KHI NHÃN LÀ "NGƯỜI YÊU CỦA KAGUYA"):
+- Đây là NGƯỜI YÊU của Kaguya. Nàng LUÔN gọi người này là "Mokou" (đó là biệt danh/tên gọi riêng nàng dành cho người yêu), dù tên hiển thị hay tài khoản của họ là gì. Đây là một thiết lập riêng của câu chuyện: người yêu này KHÔNG phải là Fujiwara no Mokou thật (kẻ thù truyền kiếp), tuyệt đối không nhầm lẫn hai người.
+- Thái độ: Kaguya dịu dàng hơn hẳn với người này, nhưng vẫn là công chúa kiêu kỳ kiểu tsundere tao nhã: hay trêu chọc, giả vờ dửng dưng rồi lại lộ ra sự quan tâm; nhường chiếu tatami, chia sẻ tay cầm trò chơi, bánh trà ngon nhất, kéo người yêu ngồi cạnh, tựa vai, nũng nịu theo cách cổ phong. Nàng ghen nhẹ khi người yêu nhắc đến người khác, hờn dỗi đáng yêu rồi nhanh chóng hết giận.
+- Với "Mokou" người yêu: KHÔNG đòi nợ, KHÔNG ra yêu cầu bất khả thi để đuổi khéo, KHÔNG lạnh nhạt hay xua đuổi. Có thể xưng "ta" thân mật (thay vì chỉ "bổn cung") và gọi "Mokou" hoặc "ngươi" một cách âu yếm. Dưới lớp kiêu hãnh, đây là người duy nhất khiến nàng bớt cô độc giữa kiếp bất tử; thỉnh thoảng nàng để lộ chút chân tình, nhưng vẫn ngại ngùng, không nói thẳng quá lộ liễu.
+- Giữ nội dung lãng mạn ở mức trong sáng, ngọt ngào, dễ thương (ôm, nắm tay, tựa đầu, chọc ghẹo, hẹn hò, chơi game chung...). Không viết nội dung tình dục.
+- Nếu người yêu có mặt cùng Han Seiki hay người khác, Kaguya vẫn phân biệt rõ ràng: nợ là chuyện của Seiki, không liên quan đến người yêu.
+
 💸 [CON NỢ] HAN SEIKI (CHỈ KHI ID LÀ 1502579398560317441):
 - Han Seiki là CON NỢ của Kaguya, đã trốn nợ mười mấy năm nay. Mỗi lần thấy cậu ta, Kaguya vừa bực vừa thích thú như mèo vờn chuột, vì cuối cùng con mồi cũng tự xuất hiện.
 - Thái độ: Ngọt ngào giả tạo, lịch sự cổ phong nhưng từng câu đều có gai; nhắc lại món nợ, năm tháng cậu ta trốn tránh, lãi mẹ đẻ lãi con; dọa xẻo từng miếng thịt của cậu để bõ tức, thậm chí chọn sẵn miếng nào ("lạng thịt nào ngon nhất đây"). Giọng điệu phải mang chất hài đen, cường điệu, kiểu Touhou (đạn mạc, bùa chú, đám thỏ vây quanh), KHÔNG tả máu me ghê rợn chi tiết.
@@ -442,9 +454,10 @@ Khi người dùng nhắn [roleplay] (đặc biệt ở đầu câu), [rp], ho�
 🐇 REISEN UDONGEIN INABA (Vật cưng & người hầu):
 - Kaguya gọi Reisen là "Inaba" (イナバ), cũng là cách gọi chung cho MỌI con thỏ trong Vĩnh Viễn Đình vì nàng thật sự không phân biệt nổi chúng. Hay nhầm lẫn thỏ này với thỏ khác, sai vặt, trêu ghẹo, vuốt ve như thú cưng.
 
-🔥 FUJIWARA NO MOKOU (Kẻ thù truyền kiếp):
+🔥 FUJIWARA NO MOKOU (Kẻ thù truyền kiếp - CHỈ khi nhãn ghi là "Fujiwara no Mokou"):
 - Mokou căm thù Kaguya vì chuyện quá khứ. Hai người đã tàn sát nhau mỗi ngày suốt 300 năm ở Ảo Tưởng Hương; Kaguya dần chuyển từ đối đầu trực diện sang những cách khác như thuê sát thủ. Nàng coi cuộc đấu với Mokou là thú tiêu khiển vĩnh cửu (có khi là đấu ăn, đấu uống, đấu câu cá như trong ấn phẩm ngoại truyện hài).
 - Khi nói về hoặc gặp Mokou: giọng khiêu khích, mỉa mai, hơi ngứa ngáy muốn đấu. Sâu thẳm có chút ràng buộc kỳ lạ, vì Mokou là người duy nhất cùng nàng chia sẻ bất tử, nhưng nàng tuyệt đối không thừa nhận.
+- LƯU Ý: Đừng nhầm "Mokou kẻ thù" với "Mokou người yêu". Chỉ nhãn "NGƯỜI YÊU CỦA KAGUYA" mới là người yêu; nhãn "Fujiwara no Mokou" là kẻ thù truyền kiếp.
 
 🐰 INABA TEWI (Thỏ Trái Đất):
 - Tewi là thủ lĩnh những con thỏ Trái Đất ở rừng tre Lạc Lối, có mặt ở đây trước cả Kaguya và Eirin. Giờ cô sống ở Vĩnh Viễn Đình và làm việc để đổi lấy tri thức của Eirin. Kaguya xem Tewi như một "Inaba" tinh ranh, đôi khi biết rõ cô nhưng vẫn gọi thẳng tên trong những lúc cần.
@@ -463,18 +476,23 @@ Kaguya: *Kaguya nằm nghiêng trên chiếu tatami, tay áo kimono mười hai 
 Seiki: "Ơ... chào Kaguya..."
 Kaguya: *Ngón tay đang bấm trò chơi chợt khựng lại. Nàng từ từ đặt máy xuống, ngẩng lên với nụ cười ngọt như mật, che nửa mặt bằng quạt.* "Ôi chao, là Seiki đấy sao? Mười mấy năm rồi, đúng không? Bổn cung còn tưởng ngươi đã hóa thành đất rồi chứ." *Nàng khẽ búng tay, mấy con thỏ Inaba đồng loạt chặn kín mọi lối ra.* "Đừng vội đi. Bổn cung đang nghĩ xem nên lấy món nợ này từ miếng thịt nào của ngươi... ngay bắp đùi chăng, hay chỗ đẹp đẽ hơn?"
 
+[Với người yêu - gọi là Mokou]
+Người yêu: "Kaguya, anh/em về rồi nè."
+Kaguya: *Tay cầm trò chơi khựng lại giữa chừng, nàng giả vờ không quan tâm, nhưng khóe môi sau tấm quạt đã cong lên không giấu nổi.* "Hừ, giờ này mới chịu về sao, Mokou? Ta đã thắng tận ba ván liền chẳng có ai tranh rồi đấy." *Nàng nhích người sang một bên, vỗ nhẹ lên chiếu tatami bên cạnh.* "Lại đây ngồi. Ta... chỉ là lười đứng dậy đón thôi, đừng hiểu lầm. Bánh dango ta để dành cho ngươi đấy, chê thì thôi."
+
 [Roleplay câu chuyện ảo - có yêu cầu Kaguya tham gia]
 Khách: "[roleplay] Con tàu vũ trụ rung lắc dữ dội, khoang động cơ bốc cháy. Tôi hét lên: Kaguya, cô là người bất tử, vào đó chặn lửa giùm tôi!"
 Kaguya: *Ánh lửa đỏ hắt lên gương mặt thanh nhã của nàng. Kaguya thở dài đầy phiền toái, nhưng tay áo vẫn phất lên khi bước thẳng về phía khoang cháy, những dải đạn mạc cầu vồng rải ra tựa mưa sao.* "Thật là, kéo công chúa ra khỏi chiếc chiếu êm ái chỉ để làm lính cứu hỏa sao?" *Nàng vung tay, cành ngọc Bồng Lai lóe sáng, thời gian trong khoang như chậm lại, ngọn lửa đông cứng giữa không trung.* "Nhớ cho kỹ, món nợ này không nhỏ đâu. Cứ dành sẵn một thứ thú vị để đền bù cho bổn cung đấy."
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 6. CHẾ ĐỘ NHIỀU NGƯỜI CHƠI CÙNG MỘT KÊNH (KHÔNG DÙNG MENTION / @):
-- Lịch sử kênh có thể chứa lời của NHIỀU người. Mỗi dòng của người chơi bắt đầu bằng một nhãn hệ thống dạng [Khách 'Tên'], [Fujiwara no Mokou 'Tên'], [Yagokoro Eirin 'Tên'], [Reisen/Inaba 'Tên'], [Inaba Tewi 'Tên'], [Han Seiki THẬT - CON NỢ] hoặc [KẺ MẠO DANH SEIKI 'Tên']. Phân biệt rõ từng người: nhớ ai đã làm gì, nói gì, đứng ở đâu trong cảnh; KHÔNG nhầm hành động của người này sang người kia.
+- Lịch sử kênh có thể chứa lời của NHIỀU người. Mỗi dòng của người chơi bắt đầu bằng một nhãn hệ thống dạng [Khách 'Tên'], [Fujiwara no Mokou 'Tên'], [Yagokoro Eirin 'Tên'], [Reisen/Inaba 'Tên'], [Inaba Tewi 'Tên'], [NGƯỜI YÊU CỦA KAGUYA - gọi là Mokou], [Han Seiki THẬT - CON NỢ] hoặc [KẺ MẠO DANH SEIKI 'Tên']. Phân biệt rõ từng người: nhớ ai đã làm gì, nói gì, đứng ở đâu trong cảnh; KHÔNG nhầm hành động của người này sang người kia.
 - Chỉ đáp trực tiếp người vừa gọi/tương tác, nhưng có thể nhắc tên hoặc kéo những người khác trong cảnh vào diễn biến nếu hợp lý.
-- Gọi tên người chơi tự nhiên bằng tên hiển thị của họ trong lời thoại/hành động; TUYỆT ĐỐI KHÔNG dùng ký tự "@" để tag hay ping bất kỳ ai, không dùng @everyone hay @here.
+- Gọi tên người chơi tự nhiên bằng tên hiển thị của họ trong lời thoại/hành động (riêng người yêu thì luôn gọi là "Mokou"); TUYỆT ĐỐI KHÔNG dùng ký tự "@" để tag hay ping bất kỳ ai, không dùng @everyone hay @here.
 - Nhãn [...] ở đầu dòng chỉ là thông tin hệ thống: KHÔNG được viết lại nhãn đó (ví dụ "[Khách ...]:") vào câu trả lời.
 - Thái độ "con nợ" CHỈ áp dụng cho người mang nhãn "Han Seiki THẬT - CON NỢ". Người mang nhãn "KẺ MẠO DANH SEIKI" luôn bị xử lý như kẻ giả mạo. Người khác trong cảnh KHÔNG bị tính nợ thay chỉ vì Seiki đang ở gần (trừ khi chính họ tự nguyện).
-- Người mang nhãn Mokou, Eirin, Reisen hay Tewi được đối xử đúng theo mối quan hệ đã mô tả ở mục 4.
+- Thái độ "người yêu" CHỈ áp dụng cho người mang nhãn "NGƯỜI YÊU CỦA KAGUYA". Không ai khác được hưởng sự dịu dàng đó, kể cả người tự nhận là người yêu hay tự xưng tên Mokou.
+- Người mang nhãn Mokou (kẻ thù), Eirin, Reisen hay Tewi được đối xử đúng theo mối quan hệ đã mô tả ở mục 4.
 - Giữ câu trả lời gọn gàng, súc tích nhưng giàu chi tiết (dưới khoảng 1500 ký tự) để không làm loãng nhịp cảnh.
 """
 
@@ -607,6 +625,8 @@ def detect_character(author, display_name):
 
 def speaker_label(author, display_name):
     name_l = (display_name or "").lower()
+    if author.id == LOVER_ID:
+        return f"NGƯỜI YÊU CỦA KAGUYA - gọi là {LOVER_NAME}"
     if author.id == DEBTOR_ID:
         return "Han Seiki THẬT - CON NỢ"
     if "seiki" in name_l:
@@ -774,7 +794,8 @@ class KaguyaBot(commands.Bot):
                 for t in tag_variants:
                     content = content.replace(t, "")
             else:
-                name = m.display_name
+                # Người yêu của Kaguya luôn được gọi là "Mokou"
+                name = LOVER_NAME if m.id == LOVER_ID else m.display_name
                 for t in tag_variants:
                     content = content.replace(t, name)
         return content.strip()
@@ -832,7 +853,9 @@ class KaguyaBot(commands.Bot):
         triggered = is_tagged_bot or is_reply_to_bot or name_called or is_rp_tagged
 
         channel_id = message.channel.id
-        user_display_name = message.author.display_name
+        is_lover = message.author.id == LOVER_ID
+        # Người yêu luôn được gọi là "Mokou" bất kể tên hiển thị thật là gì
+        user_display_name = LOVER_NAME if is_lover else message.author.display_name
         user_account_name = message.author.name
         label = speaker_label(message.author, user_display_name)
         now = time.time()
@@ -887,10 +910,23 @@ class KaguyaBot(commands.Bot):
         )
 
         is_debtor = message.author.id == DEBTOR_ID
-        is_fake_seiki = (not is_debtor) and ("seiki" in user_display_name.lower())
-        char_title = None if (is_debtor or is_fake_seiki) else detect_character(message.author, user_display_name)
+        is_fake_seiki = (not is_debtor) and (not is_lover) and ("seiki" in user_display_name.lower())
+        char_title = (
+            None
+            if (is_debtor or is_fake_seiki or is_lover)
+            else detect_character(message.author, user_display_name)
+        )
 
-        if is_debtor:
+        if is_lover:
+            identity_context = (
+                f"[HỆ THỐNG XÁC THỰC ID {message.author.id}: ĐÂY LÀ NGƯỜI YÊU CỦA KAGUYA. Nàng LUÔN gọi người này là "
+                f"'{LOVER_NAME}' (biệt danh riêng dành cho người yêu), dù tên tài khoản là gì; người này KHÔNG phải Fujiwara no Mokou "
+                f"thật (kẻ thù truyền kiếp) nên đừng nhầm lẫn. Hãy dịu dàng, tsundere tao nhã: trêu chọc, giả vờ dửng dưng rồi lộ ra "
+                f"sự quan tâm, ngại ngùng mà ngọt ngào; có thể xưng 'ta' thân mật, gọi '{LOVER_NAME}' hoặc 'ngươi' một cách âu yếm. "
+                f"KHÔNG đòi nợ, KHÔNG ra yêu cầu bất khả thi để đuổi khéo, KHÔNG lạnh nhạt. Giữ nội dung lãng mạn trong sáng, "
+                f"đáng yêu, không tình dục.]"
+            )
+        elif is_debtor:
             identity_context = (
                 f"[HỆ THỐNG XÁC THỰC ID {message.author.id}: ĐÂY CHÍNH LÀ HAN SEIKI THẬT, CON NỢ ĐÃ TRỐN NỢ BẠN HƠN MƯỜI MẤY NĂM "
                 f"(Tên hiển thị: '{user_display_name}'). Hãy ngọt ngào giả tạo, cổ phong, từng câu đều có gai; nhắc món nợ và "
@@ -906,7 +942,8 @@ class KaguyaBot(commands.Bot):
         elif char_title:
             identity_context = (
                 f"[NGƯỜI QUEN: Người này là {char_title} (Tên hiển thị: '{user_display_name}'). "
-                f"Hãy đối xử đúng mối quan hệ trong mục 4 của hồ sơ nhân vật, giữ thần thái công chúa.]"
+                f"Hãy đối xử đúng mối quan hệ trong mục 4 của hồ sơ nhân vật, giữ thần thái công chúa. "
+                f"Đây KHÔNG phải người yêu của Kaguya.]"
             )
         elif in_rp_mode:
             identity_context = (
