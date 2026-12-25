@@ -208,7 +208,7 @@ GEMINI_API_KEYS = [k.strip() for k in raw_keys.split(",") if k.strip()]
 GEMINI_CLIENTS = [genai.Client(api_key=k) for k in GEMINI_API_KEYS]
 
 _DEFAULT_MODELS = (
-    "gemini-4-hydrogen,gemini-3.8-flash,gemini-3.6-flash,"
+    "gemini-helium,gemini-4-hydrogen,gemini-3.8-flash,gemini-3.6-flash,"
     "gemini-3.5-flash-lite,gemini-3.1-flash-lite,"
     "gemini-flash-latest,gemini-flash-lite-latest"
 )
